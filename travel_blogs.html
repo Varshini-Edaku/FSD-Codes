@@ -1,0 +1,432 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Araku | A Journey into Nature</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f4f7f2;
+            color: #26352d;
+            line-height: 1.7;
+        }
+
+        /* Header */
+        header {
+            background: #173f35;
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #d9b56d;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 28px;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #d9b56d;
+        }
+
+        /* Hero section */
+        .hero {
+            min-height: 480px;
+            background:
+                linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.55)),
+                url("araku.jpg") center/cover no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 30px;
+        }
+
+        .hero-content h1 {
+            font-size: 55px;
+            margin-bottom: 12px;
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            margin-bottom: 25px;
+        }
+
+        .hero-content a {
+            display: inline-block;
+            background: #d9b56d;
+            color: #173f35;
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Main layout */
+        main {
+            max-width: 1200px;
+            margin: 45px auto;
+            padding: 0 22px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        article, aside {
+            background: white;
+            padding: 28px;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e5efe5;
+            color: #27604a;
+            padding: 5px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        article h2 {
+            color: #173f35;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .date {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        article h3 {
+            color: #285b43;
+            margin: 25px 0 10px;
+        }
+
+        article p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .article-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin: 15px 0;
+        }
+
+        video, audio {
+            width: 100%;
+            margin: 12px 0 20px;
+            border-radius: 10px;
+        }
+
+        /* Sidebar */
+        aside h2 {
+            color: #173f35;
+            border-bottom: 2px solid #d9b56d;
+            padding-bottom: 10px;
+            margin-bottom: 18px;
+        }
+
+        .related-post {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .related-post img {
+            width: 100%;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 9px;
+            margin-bottom: 8px;
+        }
+
+        .related-post a {
+            color: #285b43;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .related-post a:hover {
+            color: #b58a3b;
+        }
+
+        .travel-tip {
+            background: #edf4eb;
+            padding: 17px;
+            border-radius: 10px;
+            margin-top: 25px;
+        }
+
+        .travel-tip h3 {
+            color: #285b43;
+            margin-bottom: 8px;
+        }
+
+        /* Footer */
+        footer {
+            background: #173f35;
+            color: white;
+            text-align: center;
+            padding: 28px 15px;
+            margin-top: 50px;
+        }
+
+        footer a {
+            color: #e5c47d;
+            text-decoration: none;
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 9px;
+            }
+
+            .hero-content h1 {
+                font-size: 38px;
+            }
+
+            main {
+                grid-template-columns: 1fr;
+            }
+
+            article, aside {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Website Header -->
+    <header>
+        <div class="logo">EXPLORE <span>ARAKU</span></div>
+
+        <nav aria-label="Main navigation">
+            <a href="#home">Home</a>
+            <a href="#journey">Explore</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Discover the Magic of Araku</h1>
+            <p>Where mountains meet the clouds and nature tells its story.</p>
+            <a href="#journey">Start Exploring</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main id="journey">
+
+        <!-- Travel Article -->
+        <article>
+            <span class="tag">TRAVEL & NATURE</span>
+
+            <h2>Araku Valley – A Paradise in the Eastern Ghats</h2>
+
+            <p class="date">Travel Blog | Andhra Pradesh, India</p>
+
+            <img
+                src="https://images.openai.com/static-rsc-4/NFc9cRRJpPi91Nsx61Y_4tCrpB4i3MBN2y51m7zrTh8QJQ8qx1oKpbuuNoBGH049ba3SU3DEKhaiSxduvyvnd5MpEIo1UgCGSQFk7bVQjAF0TFY3QiPlksGPehoMwg4necmv12JpBol5HFeJQ9JyTw9PLU2vHc18T-FFqyvk4u5NE67NI9OmwkMs9vuRcTko?purpose=fullsize"
+                alt="Beautiful green hills and misty landscape of Araku Valley"
+                class="article-image"
+            >
+
+            <p>
+                Araku Valley is one of the most beautiful hill destinations
+                in Andhra Pradesh. Surrounded by the Eastern Ghats, this
+                peaceful destination is famous for its green valleys,
+                beautiful waterfalls, coffee plantations and pleasant climate.
+            </p>
+
+            <p>
+                The journey to Araku itself is an unforgettable experience.
+                Winding roads, mountain views, railway tunnels and fresh
+                air make every moment special. Whether you love photography,
+                adventure or peaceful nature trips, Araku has something
+                wonderful to offer.
+            </p>
+
+            <h3>1. Explore the Beautiful Borra Caves</h3>
+
+            <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQb5i9KTvrO9KDggx27_DVa1mAoYdvqwYaozZ4QacBH1wc7VKb7Rf0hiLpb&s=10"
+                alt="Natural limestone formations inside Borra Caves"
+                class="article-image"
+            >
+
+            <p>
+                Borra Caves are among the most fascinating attractions
+                near Araku. These natural limestone caves feature
+                beautiful stalactite and stalagmite formations.
+                The unique rock structures and illuminated interiors
+                make the caves an exciting place to explore.
+            </p>
+
+            <h3>2. Experience the Coffee Plantations</h3>
+
+            <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR45Dy-1Gnmb_w0iLVTIbWOBt_nt-NC75k3eDYrc67vuVgnWaP503M1KZU&s=10"
+                alt="Green coffee plants growing in the Araku hills"
+                class="article-image"
+            >
+
+            <p>
+                Araku is well known for its coffee plantations.
+                The green coffee estates surrounded by hills create
+                a refreshing atmosphere. Visitors can learn about
+                coffee cultivation and enjoy the aroma of locally
+                grown Araku coffee.
+            </p>
+
+            <h3>3. Enjoy the Beauty of Waterfalls</h3>
+
+            <p>
+                The waterfalls around Araku add another layer of beauty
+                to the region. Places such as Chaparai and Katiki
+                Waterfalls attract visitors with their scenic surroundings,
+                flowing water and peaceful natural atmosphere.
+            </p>
+
+            <h3>Experience Araku Through Video</h3>
+
+            <video controls poster="https://images.openai.com/static-rsc-4/NFc9cRRJpPi91Nsx61Y_4tCrpB4i3MBN2y51m7zrTh8QJQ8qx1oKpbuuNoBGH049ba3SU3DEKhaiSxduvyvnd5MpEIo1UgCGSQFk7bVQjAF0TFY3QiPlksGPehoMwg4necmv12JpBol5HFeJQ9JyTw9PLU2vHc18T-FFqyvk4u5NE67NI9OmwkMs9vuRcTko?purpose=fullsize">
+                <source src="C:\Users\Varshini\OneDrive\画像\Desktop\SEM6\Full Stack\Codes\Araku.mp4" type="video/mp4">
+                Your browser does not support the video element.
+            </video>
+
+            <h3>Listen to the Sounds of Nature</h3>
+
+            <p>
+                Enjoy a peaceful nature sound recording while exploring
+                the beauty of Araku.
+            </p>
+
+            <audio controls>
+                <source src="Araku audio" type="audio/ogg">
+                Your browser does not support the audio element.
+            </audio>
+
+        </article>
+
+        <!-- Sidebar -->
+        <aside>
+            <h2>Explore More</h2>
+
+            <div class="related-post">
+                <img
+                    src="borra-caves.jpg"
+                    alt="Inside Borra Caves"
+                >
+                <a href="#journey">The Mysterious Borra Caves</a>
+                <p>Discover the amazing natural rock formations.</p>
+            </div>
+
+            <div class="related-post">
+                <img
+                    src="coffee-plantation.jpg"
+                    alt="Araku coffee plantation"
+                >
+                <a href="#journey">The Story of Araku Coffee</a>
+                <p>Explore the famous coffee plantations of the hills.</p>
+            </div>
+
+            <div class="related-post">
+                <img
+                    src="araku.jpg"
+                    alt="Green mountains of Araku"
+                >
+                <a href="#journey">A Journey Through the Hills</a>
+                <p>Experience the scenic beauty of the Eastern Ghats.</p>
+            </div>
+
+            <div class="travel-tip">
+                <h3>Travel Tip</h3>
+                <p>
+                    Carry comfortable shoes, a light jacket and a camera.
+                    Keep the surroundings clean and respect local culture
+                    while exploring Araku.
+                </p>
+            </div>
+
+        </aside>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <p><strong>Explore Araku</strong> – Discover Nature, Discover Yourself.</p>
+
+        <p>
+            Contact:
+            <a href="mailto:explorearaku@example.com">
+                explorearaku@example.com
+            </a>
+        </p>
+
+        <p>
+            Learn more:
+            <a
+                href="https://allurisitharamaraju.ap.gov.in/tourism-2/"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Official Araku Tourism Information
+            </a>
+        </p>
+
+        <p>&copy; 2026 Explore Araku. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

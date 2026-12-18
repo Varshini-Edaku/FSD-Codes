@@ -1,0 +1,329 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #dbeafe, #ede9fe);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 750px;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 10px 35px #263b6020;
+        }
+
+        h1 {
+            text-align: center;
+            color: #4338ca;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        fieldset {
+            border: 1px solid #d8d8e8;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        legend {
+            color: #4338ca;
+            font-weight: bold;
+            padding: 0 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .field {
+            margin-bottom: 5px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        input:not([type="radio"]):not([type="checkbox"]),
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus, select:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 5px #6366f155;
+        }
+
+        .choices {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            padding: 8px 0;
+        }
+
+        .choices label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: normal;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        button {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit {
+            background: #4f46e5;
+            color: white;
+        }
+
+        .reset {
+            background: #e5e7eb;
+            color: #333;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        .note {
+            text-align: center;
+            color: #888;
+            margin-top: 20px;
+            font-size: 13px;
+        }
+
+        @media(max-width: 550px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Create Account</h1>
+
+        <p class="subtitle">
+            Register now and become a member!
+        </p>
+
+        <form id="registrationForm">
+
+            <fieldset>
+                <legend>Personal Information</legend>
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name"
+                               name="name" placeholder="Enter your name"
+                               required aria-required="true">
+                    </div>
+
+                    <div class="field">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email"
+                               name="email" placeholder="Enter your email"
+                               required aria-required="true">
+                    </div>
+
+                    <div class="field">
+                        <label for="password">Password *</label>
+                        <input type="password" id="password"
+                               name="password" minlength="6"
+                               placeholder="Minimum 6 characters"
+                               required aria-required="true">
+                    </div>
+
+                    <div class="field">
+                        <label for="confirm">Confirm Password *</label>
+                        <input type="password" id="confirm"
+                               name="confirm" minlength="6"
+                               placeholder="Re-enter password"
+                               required aria-required="true">
+                    </div>
+
+                    <div class="field">
+                        <label for="dob">Date of Birth *</label>
+                        <input type="date" id="dob"
+                               name="dob" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="country">Country *</label>
+                        <select id="country" name="country" required>
+                            <option value="">Select Country</option>
+                            <option>India</option>
+                            <option>USA</option>
+                            <option>UK</option>
+                            <option>Australia</option>
+                            <option>Canada</option>
+                        </select>
+                    </div>
+
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Additional Information</legend>
+
+                <div class="field">
+                    <label>Gender *</label>
+
+                    <div class="choices">
+                        <label>
+                            <input type="radio" name="gender"
+                                   value="Male" required>
+                            Male
+                        </label>
+
+                        <label>
+                            <input type="radio" name="gender"
+                                   value="Female">
+                            Female
+                        </label>
+
+                        <label>
+                            <input type="radio" name="gender"
+                                   value="Other">
+                            Other
+                        </label>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Skills</label>
+
+                    <div class="choices">
+                        <label>
+                            <input type="checkbox" name="skills"
+                                   value="HTML"> HTML
+                        </label>
+
+                        <label>
+                            <input type="checkbox" name="skills"
+                                   value="CSS"> CSS
+                        </label>
+
+                        <label>
+                            <input type="checkbox" name="skills"
+                                   value="JavaScript"> JavaScript
+                        </label>
+
+                        <label>
+                            <input type="checkbox" name="skills"
+                                   value="Python"> Python
+                        </label>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="photo">Profile Photo</label>
+                    <input type="file" id="photo"
+                           name="photo" accept="image/*">
+                </div>
+
+            </fieldset>
+
+            <div class="buttons">
+                <button type="submit" class="submit">
+                    Register Now
+                </button>
+
+                <button type="reset" class="reset">
+                    Reset
+                </button>
+            </div>
+
+        </form>
+
+        <p class="note">
+            * Required fields must be completed.
+        </p>
+
+    </div>
+
+    <script>
+        const form = document.getElementById("registrationForm");
+
+        form.addEventListener("submit", function(event) {
+
+            const password =
+                document.getElementById("password").value;
+
+            const confirm =
+                document.getElementById("confirm").value;
+
+            if (password !== confirm) {
+                event.preventDefault();
+                alert("Passwords do not match!");
+                return;
+            }
+
+            event.preventDefault();
+            alert("Registration form submitted successfully!");
+        });
+    </script>
+
+</body>
+</html>
